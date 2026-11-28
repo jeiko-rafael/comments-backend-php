@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <meta name="description" content="A simple weather dashboard powered by Open-Meteo.">
+  <title>Weather — Skycast</title>
+  <link rel="preconnect" href="https://api.open-meteo.com">
+  <link rel="preconnect" href="https://geocoding-api.open-meteo.com">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="dashboard">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Skycast home"><span class="brand-icon" aria-hidden="true">☀</span> Skycast</a>
+      <form class="search" id="search-form" role="search">
+        <label class="visually-hidden" for="city-input">Search for a city</label>
+        <input id="city-input" name="city" type="search" placeholder="Search a city…" autocomplete="off" required>
+        <button class="search-button" type="submit" aria-label="Search">Search</button>
+      </form>
+      <button class="location-button" id="location-button" type="button" title="Use my location" aria-label="Use my location">◎ <span>My location</span></button>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">YOUR LOCAL FORECAST</p>
+        <h1 id="page-title">Weather dashboard</h1>
+        <p class="subheading">A clear view of what's happening outside.</p>
+      </div>
+      <p class="updated" id="updated-at">Search for a city to get started</p>
+    </section>
+
+    <div class="notice" id="status" role="status" aria-live="polite">Enter a city name or use your location.</div>
+
+    <section class="current-card" id="current-card" aria-label="Current weather" hidden>
+      <div class="current-main">
+        <div>
+          <p class="eyebrow" id="current-label">CURRENT WEATHER</p>
+          <h2 id="place-name">—</h2>
+          <p class="condition" id="current-condition">—</p>
+        </div>
+        <div class="temperature-wrap">
+          <span class="weather-icon" id="current-icon" aria-hidden="true">—</span>
+          <p class="temperature"><span id="current-temp">—</span><span class="degree">°</span></p>
+        </div>
+      </div>
+      <div class="details-grid">
+        <article class="detail"><span class="detail-icon" aria-hidden="true">🌡</span><div><p>Feels like</p><strong><span id="feels-like">—</span>°</strong></div></article>
+        <article class="detail"><span class="detail-icon" aria-hidden="true">💧</span><div><p>Humidity</p><strong><span id="humidity">—</span>%</strong></div></article>
+        <article class="detail"><span class="detail-icon" aria-hidden="true">🌬</span><div><p>Wind</p><strong><span id="wind-speed">—</span> km/h</strong></div></article>
+        <article class="detail"><span class="detail-icon" aria-hidden="true">☔</span><div><p>Precipitation</p><strong><span id="precipitation">—</span> mm</strong></div></article>
+      </div>
+    </section>
+
+    <section class="forecast-section" id="forecast-section" aria-labelledby="forecast-heading" hidden>
+      <div class="section-heading"><div><p class="eyebrow">PLAN AHEAD</p><h2 id="forecast-heading">5-day forecast</h2></div><p class="forecast-note">Daily outlook</p></div>
+      <div class="forecast-grid" id="forecast-grid"></div>
+    </section>
+
+    <footer>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></footer>
+  </main>
+</body>
+</html>
